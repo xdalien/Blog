@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seamless Payments in DealerTeam with PayJunction — DealerTeam Blog</title>
+  <meta name="description" content="When customers tap to pay for coffee in seconds, your dealership shouldn't be stuck with outdated payment flows. Here's how DealerTeam and PayJunction fix that." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.dealerteam.com/blog/payments-payjunction/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Seamless Payments in DealerTeam with PayJunction" />
+  <meta property="og:description" content="When customers tap to pay for coffee in seconds, your dealership shouldn't be stuck with outdated payment flows." />
+  <meta property="og:site_name" content="DealerTeam" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Seamless Payments in DealerTeam with PayJunction","datePublished":"2024-09-10","author":{"@type":"Organization","name":"DealerTeam"},"publisher":{"@type":"Organization","name":"DealerTeam","url":"https://www.dealerteam.com"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+    :root{--bg:#F7F9FB;--white:#FFFFFF;--border:#E4EAF0;--blue:#0284C7;--blue-dk:#0369A1;--blue-bg:rgba(2,132,199,0.06);--dark:#0D1726;--body:#344054;--muted:#667085;--subtle:#98A2B3;--r:12px;--rL:18px;--t:.22s ease}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--body);font-family:'Poppins',sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .page{max-width:1140px;margin:0 auto;padding:56px 48px 100px;display:grid;grid-template-columns:1fr 260px;gap:64px;align-items:start}
+    .article-col{min-width:0}
+    .post-eyebrow{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+    .article-col h1{font-size:clamp(24px,3vw,38px);font-weight:800;line-height:1.12;letter-spacing:-1px;color:var(--dark);margin-bottom:18px}
+    .post-meta{display:flex;align-items:center;gap:16px;font-size:12px;color:var(--subtle);padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:32px}
+    .post-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--border);flex-shrink:0}
+    .post-hero-img{width:100%;border-radius:var(--rL);overflow:hidden;margin-bottom:40px;background:linear-gradient(145deg,#F0FDFF,#CFFAFE);min-height:300px;display:flex;align-items:center;justify-content:center}
+    .hero-ph-svg{width:80px;height:80px;stroke:rgba(2,132,199,0.2);fill:none;stroke-width:1}
+    .prose{color:var(--body)}
+    .prose h2{font-size:21px;font-weight:700;letter-spacing:-0.3px;color:var(--dark);margin:44px 0 14px;scroll-margin-top:80px}
+    .prose h3{font-size:16px;font-weight:600;color:var(--dark);margin:28px 0 10px;scroll-margin-top:80px}
+    .prose p{margin-bottom:20px;line-height:1.8}
+    .prose ul,.prose ol{padding-left:22px;margin-bottom:20px}
+    .prose li{margin-bottom:8px;line-height:1.75}
+    .prose strong{font-weight:600;color:var(--dark)}
+    .prose a{color:var(--blue);text-decoration:underline;text-decoration-color:rgba(2,132,199,.3)}
+    .prose a:hover{text-decoration-color:var(--blue)}
+    .prose blockquote{border-left:3px solid var(--blue);padding:14px 22px;margin:28px 0;background:var(--blue-bg);border-radius:0 var(--r) var(--r) 0;color:var(--dark);font-size:15px;font-style:normal;font-weight:500}
+    .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+    .feature-card{padding:20px 22px;background:var(--white);border:1px solid var(--border);border-radius:var(--r)}
+    .feature-card h3{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:6px}
+    .feature-card p{font-size:12.5px;color:var(--muted);line-height:1.6;margin:0}
+    .inline-cta{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:40px 48px;margin:48px 0;border-radius:16px;background:var(--bg);border:1px solid var(--border)}
+    .inline-cta-eyebrow{display:inline-block;font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+    .inline-cta p{font-size:20px;font-weight:700;color:var(--dark);margin:0 0 6px;line-height:1.25;letter-spacing:-0.4px}
+    .inline-cta span{display:block;font-size:13px;font-weight:300;color:var(--muted);line-height:1.6}
+    .btn-cta{flex-shrink:0;display:inline-flex!important;align-items:center;gap:8px;padding:14px 30px;border-radius:100px;background:var(--blue)!important;color:#fff!important;border:1.5px solid var(--blue)!important;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none!important;transition:background var(--t),transform var(--t);box-shadow:0 4px 18px rgba(2,132,199,0.3)}
+    .btn-cta:hover{background:var(--blue-dk)!important;border-color:var(--blue-dk)!important;transform:translateY(-1px)}
+    .sidebar-col{position:sticky;top:80px;display:flex;flex-direction:column;gap:20px}
+    .widget{background:var(--white);border:1px solid var(--border);border-radius:var(--rL);padding:20px 22px}
+    .widget-label{font-size:10px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--subtle);margin-bottom:12px}
+    .toc-list{list-style:none;display:flex;flex-direction:column;gap:1px}
+    .toc-list a{display:block;font-size:12.5px;font-weight:400;color:var(--muted);padding:6px 10px 6px 14px;border-left:2px solid transparent;border-radius:0 var(--r) var(--r) 0;transition:all var(--t);line-height:1.4}
+    .toc-list a:hover{color:var(--blue);border-left-color:var(--blue);background:var(--blue-bg)}
+    .toc-list a.active{color:var(--blue);border-left-color:var(--blue);background:var(--blue-bg);font-weight:600}
+    .sidebar-cta{background:linear-gradient(145deg,#EFF6FF,#DBEAFE);border:1px solid rgba(2,132,199,.18);border-radius:var(--rL);padding:24px 22px;text-align:center}
+    .sidebar-cta h3{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:8px}
+    .sidebar-cta p{font-size:12px;font-weight:300;color:var(--muted);margin-bottom:18px;line-height:1.6}
+    .btn-sidebar{display:block;width:100%;padding:11px 20px;border-radius:100px;background:var(--blue);color:#fff;border:1.5px solid var(--blue);font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;text-align:center;transition:background var(--t);box-shadow:0 3px 12px rgba(2,132,199,.28)}
+    .btn-sidebar:hover{background:var(--blue-dk)}
+    @media(max-width:960px){.page{grid-template-columns:1fr;gap:0;padding:40px 32px 80px}.sidebar-col{position:static;flex-direction:row;flex-wrap:wrap;margin-top:48px}.sidebar-col .widget,.sidebar-col .sidebar-cta{flex:1;min-width:220px}.feature-grid{grid-template-columns:1fr}}
+    @media(max-width:620px){.page{padding:32px 20px 60px}.inline-cta{flex-direction:column;align-items:flex-start;padding:28px 24px;gap:20px}.sidebar-col{flex-direction:column}}
+
+    /* ── BACK BAR ── */
+    .back-bar{width:100%;border-bottom:1px solid var(--border);background:var(--white);padding:0 48px}
+    .back-bar-inner{max-width:1140px;margin:0 auto;height:52px;display:flex;align-items:center}
+    /* ── BACK BAR ───────────────────────────────────────────── */
+    .back-bar{width:100%;background:var(--white);border-bottom:1px solid var(--border)}
+    .back-bar-inner{max-width:1140px;margin:0 auto;padding:0 48px;height:52px;display:flex;align-items:center}
+    .breadcrumb{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:var(--subtle);transition:color var(--t)}
+    .breadcrumb:hover{color:var(--blue)}
+    .breadcrumb svg{transition:transform var(--t)}
+    .breadcrumb:hover svg{transform:translateX(-3px)}
+    @media(max-width:620px){.back-bar-inner{padding:0 20px}}
+    @media(max-width:620px){.back-bar{padding:0 20px}}
+      </style>
+</head>
+<body>
+<nav class="back-bar" aria-label="Return navigation">
+  <div class="back-bar-inner">
+    <a href="dealerteam-blog.html" class="breadcrumb">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to all Blogs
+    </a>
+  </div>
+</nav>
+<main>
+    <div class="page">
+      <article class="article-col" itemscope itemtype="https://schema.org/BlogPosting">
+        <p class="post-eyebrow" itemprop="articleSection">Integrations</p>
+        <h1 itemprop="headline">Seamless Payments in DealerTeam with PayJunction</h1>
+        <div class="post-meta">
+          <span itemprop="author">DealerTeam Team</span>
+          <span class="post-meta-dot"></span>
+          <time itemprop="datePublished" datetime="2024-09-10">September 2024</time>
+          <span class="post-meta-dot"></span>
+          <span>5 min read</span>
+        </div>
+        <div class="post-hero-img">
+          <svg class="hero-ph-svg" viewBox="0 0 80 80" aria-hidden="true"><rect x="12" y="24" width="56" height="36" rx="5"/><path d="M12 36h56"/><rect x="20" y="44" width="12" height="6" rx="2"/></svg>
+        </div>
+        <div class="prose" id="article-body" itemprop="articleBody">
+          <p>Your customer just spent $45,000 on a new trailer. They've signed the paperwork, shaken hands, and now it's time to settle the balance. And your service desk is fumbling with a card terminal that was installed in 2017, manually keying in amounts, and printing receipts on a machine that's running out of paper.</p>
+          <p>It's a small moment, but it's the last impression you leave. And in an era where people tap their phone to buy coffee in three seconds, a clunky payment experience undermines everything that came before it.</p>
+          <h2 id="the-problem">The Payment Gap in Dealership Operations</h2>
+          <p>Payments in most dealerships are disconnected from the DMS. You close a deal or complete a repair order in one system, then jump to a separate terminal or payment processor to collect payment, then manually reconcile the two. Every handoff is a chance for error — and a source of end-of-day accounting headaches.</p>
+          <p>The result is double data entry, manual reconciliation, and a payment experience that doesn't match customer expectations in 2024.</p>
+          <h2 id="how-it-works">How DealerTeam + PayJunction Works</h2>
+          <p>The DealerTeam integration with PayJunction brings payment processing directly into the DMS workflow. When a service advisor closes an RO or a salesperson completes a deal, they can collect payment without ever leaving DealerTeam.</p>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <h3>Tap, Swipe, or Key</h3>
+              <p>Accept all major payment methods — credit, debit, contactless, and digital wallets — from a single unified terminal.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Automatic Reconciliation</h3>
+              <p>Payment data flows directly into DealerTeam. No manual entry, no end-of-day reconciliation spreadsheets.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Digital Receipts</h3>
+              <p>Send receipts via email or SMS automatically. Customers get a record instantly, your team saves paper and time.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Remote Payments</h3>
+              <p>Send a secure payment link for customers who want to pay before pickup — no phone call required.</p>
+            </div>
+          </div>
+          <h2 id="service-drive">Impact on the Service Drive</h2>
+          <p>The service drive is where the PayJunction integration has the biggest day-to-day impact. Service advisors can present a customer's final RO amount and collect payment in the same workflow — no switching screens, no card terminal on a separate desk, no manual amount entry.</p>
+          <blockquote>"We cut our service cashout time in half. Customers aren't waiting at the counter anymore — they're out the door."</blockquote>
+          <p>For dealers running high RO volume, this compounds quickly. Shaving two minutes off every cashout adds up to hours of recovered capacity every week.</p>
+          <h2 id="finance-and-accounting">Cleaner Books for Finance and Accounting</h2>
+          <p>Because every transaction is recorded directly in DealerTeam at the time of payment, your controller and accounting team get a real-time, accurate picture of daily receipts. Month-end close becomes a verification exercise, not a reconstruction project.</p>
+          <p>PayJunction's reporting tools also give finance managers detailed transaction histories, chargeback tracking, and deposit reconciliation — all accessible within the DealerTeam environment.</p>
+          <div class="inline-cta">
+            <div class="inline-cta-text">
+              <p class="inline-cta-eyebrow">See it in action</p>
+              <p>Watch payments flow through DealerTeam live</p>
+              <span>Schedule a demo and we'll show you the full PayJunction integration in your context.</span>
+            </div>
+            <a href="https://www.dealerteam.com/get-in-touch" class="btn-cta">Get a Free Consultation <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+          <h2 id="getting-started">Getting Started</h2>
+          <p>The PayJunction integration is available to all DealerTeam customers. Setup is handled by our implementation team and typically takes less than a business day. Hardware ships directly to your dealership, and your team gets hands-on training before go-live.</p>
+          <p>If you're already a DealerTeam customer and haven't activated PayJunction yet, reach out to your account manager. If you're evaluating DealerTeam, the payments integration is part of every demo we run.</p>
+        </div>
+      </article>
+      <aside class="sidebar-col" aria-label="Article sidebar">
+        <div class="widget">
+          <p class="widget-label">In This Article</p>
+          <ul class="toc-list" id="tocList" role="list">
+            <li><a href="#the-problem">The Payment Gap</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#service-drive">Impact on Service Drive</a></li>
+            <li><a href="#finance-and-accounting">Finance & Accounting</a></li>
+            <li><a href="#getting-started">Getting Started</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-cta">
+          <h3>See Payments in DealerTeam</h3>
+          <p>Watch the full PayJunction integration in a live demo tailored to your operation.</p>
+          <a href="https://www.dealerteam.com/get-in-touch" class="btn-sidebar">Get a Free Consultation →</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <script>
+    (function(){
+      const links=Array.from(document.querySelectorAll('#tocList a'));
+      const heads=Array.from(document.querySelectorAll('#article-body h2[id],#article-body h3[id]'));
+      function updateToc(){
+        const t=window.innerHeight*0.28;let active=null;
+        for(const h of heads){if(h.getBoundingClientRect().top<=t)active=h.id;}
+        links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+active));
+      }
+      window.addEventListener('scroll',updateToc,{passive:true});updateToc();
+    })();
+  </script>
+</body>
+</html>

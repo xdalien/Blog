@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO -->
+  <title>DealerTeam Blog — Dealership Strategy, DMS Insights &amp; Industry Trends</title>
+  <meta name="description" content="Expert articles on Salesforce-based DMS, dealership operations, sales CRM, service management, and industry trends — from the DealerTeam team." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.dealerteam.com/blog/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:title"       content="DealerTeam Blog — Dealership Strategy &amp; DMS Insights" />
+  <meta property="og:description" content="Expert articles on Salesforce-based DMS, dealership operations, sales CRM, and industry trends." />
+  <meta property="og:url"         content="https://www.dealerteam.com/blog/" />
+  <meta property="og:site_name"   content="DealerTeam" />
+
+  <!-- Schema.org: Blog -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "DealerTeam Blog",
+    "description": "Expert articles on Salesforce-based DMS, dealership operations, sales CRM, and industry trends.",
+    "url": "https://www.dealerteam.com/blog/",
+    "publisher": { "@type": "Organization", "name": "DealerTeam", "url": "https://www.dealerteam.com" }
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* ── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --bg:      #F7F9FB;
+      --white:   #FFFFFF;
+      --border:  #E4EAF0;
+      --blue:    #0284C7;
+      --blue-dk: #0369A1;
+      --blue-bg: rgba(2,132,199,0.06);
+      --dark:    #0D1726;
+      --body:    #344054;
+      --muted:   #667085;
+      --subtle:  #98A2B3;
+      --r:       12px;
+      --rL:      18px;
+      --ease:    cubic-bezier(.22,.68,0,1.2);
+      --t:       .22s ease;
+    }
+
+    /* ── BASE ───────────────────────────────────────────────── */
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--body);
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── HERO ───────────────────────────────────────────────── */
+    .hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 48px 68px;
+      text-align: center;
+    }
+    .hero-eyebrow { display: none; }
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 800; line-height: 1.02;
+      letter-spacing: -3px; color: var(--dark);
+      max-width: 900px; margin: 0 auto;
+    }
+    .hero h1 em { color: var(--blue); font-style: normal; }
+
+    /* ── WRAP ───────────────────────────────────────────────── */
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 48px; }
+
+    /* ── FEATURED ───────────────────────────────────────────── */
+    .featured {
+      display: grid; grid-template-columns: 1.05fr 1fr;
+      border-radius: var(--rL); overflow: hidden;
+      background: var(--white); border: 1px solid var(--border);
+      margin: 56px 0 68px;
+      transition: box-shadow var(--t), transform var(--t);
+    }
+    .featured:hover { box-shadow: 0 20px 52px rgba(13,23,38,.09); transform: translateY(-2px); }
+
+    .feat-img { overflow: hidden; min-height: 360px; background: #DBEAFE; position: relative; }
+    .feat-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .featured:hover .feat-img img { transform: scale(1.03); }
+    .feat-pill {
+      position: absolute; top: 16px; left: 16px;
+      background: var(--blue); color: #fff;
+      font-size: 9px; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 4px 11px; border-radius: 100px;
+    }
+
+    .feat-copy {
+      padding: 52px 56px;
+      display: flex; flex-direction: column; justify-content: center;
+      border-left: 1px solid var(--border);
+    }
+    .feat-copy h2 {
+      font-size: clamp(18px, 1.8vw, 26px); font-weight: 700;
+      line-height: 1.28; letter-spacing: -0.3px;
+      color: var(--dark); margin-bottom: 14px;
+    }
+    .feat-copy p {
+      font-size: 14px; font-weight: 300; color: var(--muted);
+      line-height: 1.8; margin-bottom: 32px;
+    }
+    .feat-meta { font-size: 11.5px; color: var(--subtle); margin-bottom: 28px; }
+    .feat-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 22px; border-radius: 100px;
+      border: 1.5px solid var(--blue); color: var(--blue);
+      font-size: 13px; font-weight: 600;
+      transition: background var(--t), color var(--t);
+      align-self: flex-start;
+    }
+    .feat-link:hover { background: var(--blue); color: #fff; }
+    .feat-link svg { transition: transform var(--t); }
+    .featured:hover .feat-link svg { transform: translateX(3px); }
+
+    /* ── ARTICLES HEADER ────────────────────────────────────── */
+    .list-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .list-head h2 {
+      font-size: 16px; font-weight: 700;
+      color: var(--dark); letter-spacing: -0.2px;
+    }
+    .list-head a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 18px; border-radius: 100px;
+      border: 1.5px solid var(--blue); color: var(--blue);
+      font-size: 12px; font-weight: 600;
+      transition: background var(--t), color var(--t);
+    }
+    .list-head a:hover { background: var(--blue); color: #fff; }
+
+    /* ── CARD GRID ──────────────────────────────────────────── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 60px;
+    }
+
+    /* card is an <article> wrapping an <a> */
+    .card-wrap { display: contents; }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--rL);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: box-shadow var(--t), transform var(--t), border-color var(--t);
+    }
+    .card:hover {
+      box-shadow: 0 14px 40px rgba(13,23,38,.08);
+      transform: translateY(-3px);
+      border-color: rgba(2,132,199,.22);
+    }
+
+    .card-thumb {
+      width: 100%; aspect-ratio: 16/9;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .55s ease; }
+    .card:hover .card-thumb img { transform: scale(1.04); }
+    .card-ph {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .p1 { background: linear-gradient(145deg,#EFF6FF,#DBEAFE); }
+    .p2 { background: linear-gradient(145deg,#F0F9FF,#BAE6FD); }
+    .p3 { background: linear-gradient(145deg,#F0F9FF,#BFDBFE); }
+    .p4 { background: linear-gradient(145deg,#F0FDFF,#CFFAFE); }
+    .p5 { background: linear-gradient(145deg,#EEF2FF,#C7D2FE); }
+    .ph-svg { width: 32px; height: 32px; stroke: rgba(2,132,199,.18); fill: none; stroke-width: 1.5; }
+
+    .card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .card-body h3 {
+      font-size: 14.5px; font-weight: 600;
+      line-height: 1.42; letter-spacing: -0.1px;
+      color: var(--dark); margin-bottom: 8px;
+    }
+    .card-body p {
+      font-size: 13px; font-weight: 300;
+      color: var(--muted); line-height: 1.68;
+      flex: 1;
+    }
+    .card-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 16px;
+    }
+    .card-date { font-size: 11px; color: var(--subtle); }
+    .card-arr {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); color: var(--subtle);
+      transition: background var(--t), border-color var(--t), color var(--t);
+    }
+    .card:hover .card-arr { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+    /* ── CTA BAND ───────────────────────────────────────────── */
+    .cta-band {
+      display: flex; align-items: center; justify-content: space-between; gap: 36px;
+      padding: 44px 52px; margin-bottom: 56px;
+      border-radius: var(--rL);
+      background: linear-gradient(130deg, #0D1726 0%, #0C2340 55%, #0E3A60 100%);
+      overflow: hidden; position: relative;
+    }
+    .cta-band::before {
+      content: '';
+      position: absolute; right: -80px; top: -80px;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(14,165,233,.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-band-text { position: relative; z-index: 1; }
+    .cta-band-text h2 {
+      font-size: 22px; font-weight: 700;
+      color: #fff; letter-spacing: -0.4px; margin-bottom: 6px;
+    }
+    .cta-band-text p { font-size: 13.5px; font-weight: 300; color: #94A3B8; max-width: 400px; }
+    .btn-band {
+      position: relative; z-index: 1; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 28px; border-radius: 100px;
+      background: var(--blue); color: #fff; border: 1.5px solid var(--blue);
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 600; white-space: nowrap;
+      transition: background var(--t), transform var(--t);
+      box-shadow: 0 4px 20px rgba(2,132,199,.38);
+    }
+    .btn-band:hover { background: var(--blue-dk); border-color: var(--blue-dk); transform: translateY(-1px); }
+
+    /* ── NEWSLETTER ─────────────────────────────────────────── */
+    .newsletter {
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+      padding: 36px 48px; margin-bottom: 60px;
+      border-radius: var(--rL);
+      background: var(--white); border: 1px solid var(--border);
+    }
+    .nl-text h2 {
+      font-size: 17px; font-weight: 700; color: var(--dark);
+      letter-spacing: -0.2px; margin-bottom: 4px;
+    }
+    .nl-text p { font-size: 13px; font-weight: 300; color: var(--muted); }
+    .nl-form { display: flex; gap: 8px; }
+    .nl-form input {
+      padding: 10px 18px; width: 220px;
+      border-radius: 100px; border: 1px solid var(--border);
+      font-family: 'Poppins', sans-serif; font-size: 13px; color: var(--dark);
+      background: var(--bg); outline: none;
+      transition: border-color var(--t);
+    }
+    .nl-form input:focus { border-color: var(--blue); }
+    .nl-form input::placeholder { color: var(--subtle); }
+    .nl-form button {
+      padding: 10px 22px; border: 1.5px solid var(--blue); border-radius: 100px; cursor: pointer;
+      background: var(--blue); color: #fff;
+      font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 600;
+      transition: background var(--t), border-color var(--t);
+    }
+    .nl-form button:hover { background: var(--blue-dk); border-color: var(--blue-dk); }
+
+    /* ── PAGINATION ─────────────────────────────────────────── */
+    .pager {
+      display: flex; align-items: center; justify-content: center;
+      gap: 5px; margin-bottom: 80px;
+    }
+    .pg {
+      width: 36px; height: 36px; border-radius: 100px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500;
+      cursor: pointer; border: 1px solid var(--border);
+      color: var(--muted); background: var(--white);
+      transition: all var(--t);
+    }
+    .pg:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-bg); }
+    .pg.on { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+    .pg-dot { color: var(--subtle); font-size: 14px; padding: 0 3px; user-select: none; }
+
+    /* ── ENTRANCE ANIM ──────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .a1 { animation: fadeUp .48s ease .04s both; }
+    .a2 { animation: fadeUp .48s ease .10s both; }
+    .a3 { animation: fadeUp .48s ease .18s both; }
+    .a4 { animation: fadeUp .48s ease .26s both; }
+    .a5 { animation: fadeUp .48s ease .34s both; }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 960px) {
+      .hero, .wrap { padding-left: 28px; padding-right: 28px; }
+      .featured { grid-template-columns: 1fr; }
+      .feat-img { min-height: 240px; }
+      .feat-copy { border-left: none; border-top: 1px solid var(--border); padding: 32px 32px; }
+      .cta-band { flex-direction: column; text-align: center; padding: 36px 32px; }
+      .newsletter { flex-direction: column; gap: 20px; padding: 32px; }
+      .nl-form { width: 100%; }
+      .nl-form input { flex: 1; width: auto; }
+    }
+    @media (max-width: 620px) {
+      .hero { padding: 52px 20px 44px; }
+      .wrap { padding: 0 20px; }
+      .cards { grid-template-columns: 1fr; }
+      .cta-band { padding: 28px 24px; }
+      .newsletter { padding: 28px 24px; }
+      .feat-copy { padding: 28px 24px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── HERO ───────────────────────────────────────────────── -->
+  <section class="hero a1" aria-labelledby="hero-heading">
+    <h1 id="hero-heading">Where Dealerships Come to Think <em>Differently About Their Software</em></h1>
+  </section>
+
+  <!-- ── MAIN CONTENT ───────────────────────────────────────── -->
+  <main>
+    <div class="wrap">
+
+      <!-- FEATURED -->
+      <a href="dealerteam-post-5.html" class="featured a2" aria-label="Read featured article">
+        <div class="feat-img">
+          <img
+            src="dealerteam-market-shift-hero.png"
+            alt="The Dealership Software Market Has Entered Its Next Phase"
+            width="900" height="600" loading="eager"
+          />
+          <span class="feat-pill" aria-hidden="true">New · Series Part 1</span>
+        </div>
+        <div class="feat-copy">
+          <h2>The Dealership Software Market Has Entered Its Next Phase</h2>
+          <p>More providers are moving to Salesforce. For DealerTeam, this isn't a pivot — it's validation. 12 years ago, we built what the market is only now catching up to.</p>
+          <p class="feat-meta">DealerTeam Team &middot; Feb 2026 &middot; 8 min read</p>
+          <span class="feat-link">
+            Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- ARTICLES -->
+      <div class="list-head a3">
+        <h2>Latest Articles</h2>
+        <a href="#">View all →</a>
+      </div>
+
+      <div class="cards a3">
+
+        <!-- 1 -->
+        <article itemscope itemtype="https://schema.org/BlogPosting">
+          <a href="dealerteam-post-1.html" class="card">
+            <div class="card-thumb">
+              <img
+                src="Salesforce_based_DMS_blog.png"
+                alt="Why dealerships are moving to a Salesforce-based DMS"
+                width="560" height="315" loading="lazy"
+                itemprop="image"
+              />
+            </div>
+            <div class="card-body">
+              <h3 itemprop="headline">Why Forward-Thinking Dealerships Are Moving to a Salesforce-Based DMS</h3>
+              <p itemprop="description">Legacy DMS solutions are leaving dealers behind. Here's what's changing — and why the shift to Salesforce matters.</p>
+              <div class="card-foot">
+                <span class="card-date"><time itemprop="datePublished" datetime="2025-01">Jan 2025</time> · 8 min</span>
+                <span class="card-arr" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 2 -->
+        <article itemscope itemtype="https://schema.org/BlogPosting">
+          <a href="dealerteam-post-1.html" class="card">
+            <div class="card-thumb">
+              <div class="card-ph p1">
+                <svg class="ph-svg" viewBox="0 0 80 80" aria-hidden="true"><rect x="10" y="20" width="60" height="40" rx="4"/><path d="M10 30h60"/><circle cx="40" cy="45" r="6"/></svg>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 itemprop="headline">From Stuck to Scalable: How to Future-Proof Your Dealership</h3>
+              <p itemprop="description">Why your dealership needs a true platform DMS — and how to make the switch without disrupting operations.</p>
+              <div class="card-foot">
+                <span class="card-date"><time itemprop="datePublished" datetime="2024-12">Dec 2024</time> · 5 min</span>
+                <span class="card-arr" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 3 -->
+        <article itemscope itemtype="https://schema.org/BlogPosting">
+          <a href="dealerteam-post-1.html" class="card">
+            <div class="card-thumb">
+              <div class="card-ph p2">
+                <svg class="ph-svg" viewBox="0 0 80 80" aria-hidden="true"><rect x="8" y="12" width="28" height="20" rx="3"/><rect x="44" y="12" width="28" height="20" rx="3"/><rect x="8" y="42" width="28" height="26" rx="3"/><rect x="44" y="42" width="28" height="26" rx="3"/></svg>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 itemprop="headline">Building Better Dealership Software with Native Salesforce Components</h3>
+              <p itemprop="description">What makes dealership software truly intuitive? For sales managers and service writers, consistency is everything.</p>
+              <div class="card-foot">
+                <span class="card-date"><time itemprop="datePublished" datetime="2024-11">Nov 2024</time> · 4 min</span>
+                <span class="card-arr" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 4 -->
+        <article itemscope itemtype="https://schema.org/BlogPosting">
+          <a href="dealerteam-post-2.html" class="card">
+            <div class="card-thumb">
+              <div class="card-ph p3">
+                <svg class="ph-svg" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="18"/><circle cx="40" cy="40" r="8"/><path d="M40 15v10M40 55v10M15 40h10M55 40h10"/></svg>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 itemprop="headline">How a Proactive DMS Can Transform Your Service Department</h3>
+              <p itemprop="description">Dealerships waste time reacting to avoidable problems. Here's how to flip the script with proactive technology.</p>
+              <div class="card-foot">
+                <span class="card-date"><time itemprop="datePublished" datetime="2024-10">Oct 2024</time> · 6 min</span>
+                <span class="card-arr" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 5 -->
+        <article itemscope itemtype="https://schema.org/BlogPosting">
+          <a href="dealerteam-post-3.html" class="card">
+            <div class="card-thumb">
+              <div class="card-ph p4">
+                <svg class="ph-svg" viewBox="0 0 80 80" aria-hidden="true"><rect x="12" y="24" width="56" height="36" rx="5"/><path d="M12 36h56"/><rect x="20" y="44" width="12" height="6" rx="2"/></svg>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 itemprop="headline">Seamless Payments in DealerTeam with PayJunction</h3>
+              <p itemprop="description">When customers tap to pay for coffee in seconds, your dealership shouldn't be stuck with outdated payment flows.</p>
+              <div class="card-foot">
+                <span class="card-date"><time itemprop="datePublished" datetime="2024-09">Sep 2024</time> · 5 min</span>
+                <span class="card-arr" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 6 -->
+        <article itemscope itemtype="https://schema.org/BlogPosting">
+          <a href="dealerteam-post-2.html" class="card">
+            <div class="card-thumb">
+              <div class="card-ph p5">
+                <svg class="ph-svg" viewBox="0 0 80 80" aria-hidden="true"><path d="M20 20h40v8H20zM20 36h40v8H20zM20 52h28"/><circle cx="58" cy="56" r="12"/><path d="M54 56l3 3 6-6"/></svg>
+              </div>
+            </div>
+            <div class="card-body">
+              <h3 itemprop="headline">5 Keys to a Successful DMS Migration</h3>
+              <p itemprop="description">Migrating from a legacy system to DealerTeam is one of the most impactful moves a dealership can make. Here's how to get it right.</p>
+              <div class="card-foot">
+                <span class="card-date"><time itemprop="datePublished" datetime="2024-08">Aug 2024</time> · 7 min</span>
+                <span class="card-arr" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+      </div><!-- /cards -->
+
+      <!-- CTA BAND -->
+      <div class="cta-band a4">
+        <div class="cta-band-text">
+          <h2>See DealerTeam in Action</h2>
+          <p>Get a personalized walkthrough and see how DealerTeam transforms dealership operations on Salesforce.</p>
+        </div>
+        <a href="https://www.dealerteam.com/get-in-touch" class="btn-band">
+          Get a Free Consultation
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- NEWSLETTER -->
+      <div class="newsletter a4">
+        <div class="nl-text">
+          <h2>Stay in the loop</h2>
+          <p>Monthly insights on DMS strategy, product updates, and industry trends. No spam.</p>
+        </div>
+        <form class="nl-form" action="#" method="post" aria-label="Newsletter signup">
+          <label for="nl-email" class="sr-only">Work email address</label>
+          <input type="email" id="nl-email" name="email" placeholder="Work email" autocomplete="email" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+
+      <!-- PAGINATION -->
+      <nav class="pager" aria-label="Blog pagination">
+        <button class="pg" aria-label="Previous page">‹</button>
+        <button class="pg on" aria-current="page">1</button>
+        <button class="pg">2</button>
+        <button class="pg">3</button>
+        <span class="pg-dot" aria-hidden="true">…</span>
+        <button class="pg">8</button>
+        <button class="pg" aria-label="Next page">›</button>
+      </nav>
+
+    </div><!-- /wrap -->
+  </main>
+
+</body>
+</html>
